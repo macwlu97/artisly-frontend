@@ -1,1 +1,1 @@
-# learnopedia-platform
+# artisly-platform
