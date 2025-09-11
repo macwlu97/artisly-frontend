@@ -1,10 +1,17 @@
-<header>
-    <h1>Learnopedia</h1>
-    <nav>
-      <a routerLink="/articles">Articles</a>
-      <a routerLink="/quiz">Quiz</a>
-    </nav>
-  </header>
-  <main>
-    <router-outlet></router-outlet>
-  </main>
+<mat-toolbar color="primary" class="app-toolbar">
+  <span class="logo" routerLink="/">Artisly</span>
+  <span class="spacer"></span>
+  <nav>
+    <button mat-button routerLink="/">Marketplace</button>
+    <button mat-button routerLink="/dashboard">Seller dashboard</button>
+    <button mat-button routerLink="/admin">Admin</button>
+  </nav>
+</mat-toolbar>
+
+<main class="main">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="footer">
+  <!-- <div>© {{ new Date().getFullYear() }} Artisly — low fees, no subscription.</div> -->
+</footer>

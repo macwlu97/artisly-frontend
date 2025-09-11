@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ArticleDataService } from '../../services/article.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -8,7 +7,7 @@ import { ArticleDataService } from '../../services/article.service';
 export class DashboardComponent implements OnInit {
   stats: any;
 
-  constructor(private articleDataService: ArticleDataService) {}
+  constructor() {}
 
   ngOnInit(): void {
     // this.blockService.getStats().subscribe(data => {

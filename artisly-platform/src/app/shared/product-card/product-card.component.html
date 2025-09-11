@@ -1,0 +1,9 @@
+<mat-card class="product-card" (click)="openProduct()">
+    <mat-card-title>{{ product.name }}</mat-card-title>
+    <mat-card-subtitle *ngIf="product.category">{{ product.category }}</mat-card-subtitle>
+    <mat-card-content>
+      <p>{{ product.description }}</p>
+      <div class="price">{{ product.price | currency }}</div>
+    </mat-card-content>
+  </mat-card>
+  

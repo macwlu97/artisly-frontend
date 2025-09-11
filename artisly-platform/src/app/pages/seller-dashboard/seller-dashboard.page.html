@@ -1,0 +1,10 @@
+<h2>Your Shop</h2>
+<button mat-raised-button color="primary" (click)="goCreate()">Add product</button>
+
+<mat-list>
+  <mat-list-item *ngFor="let p of products">
+    <div mat-line>{{ p.name }}</div>
+    <div mat-line>{{ p.price | currency }}</div>
+    <button mat-button (click)="edit(p.id)">Edit</button>
+  </mat-list-item>
+</mat-list>

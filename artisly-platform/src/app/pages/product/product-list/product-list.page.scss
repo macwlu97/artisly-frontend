@@ -1,0 +1,24 @@
+.container {
+    padding: 20px;
+  }
+  
+  .search-field {
+    width: 100%;
+    margin-bottom: 15px;
+  }
+  
+  .list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  
+  mat-card {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  
+  mat-card:hover {
+    transform: scale(1.02);
+  }
+  

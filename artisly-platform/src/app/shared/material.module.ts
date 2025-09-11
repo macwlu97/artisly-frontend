@@ -7,6 +7,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   exports: [
@@ -17,7 +18,10 @@ import { MatDividerModule } from '@angular/material/divider';
     MatInputModule,
     MatProgressSpinnerModule,
     MatToolbarModule,
-    MatDividerModule
+    MatDividerModule,
+    MatFormFieldModule,
+    // MatListModule,
+    // MatMenuModule
   ]
 })
 export class MaterialModule {}
