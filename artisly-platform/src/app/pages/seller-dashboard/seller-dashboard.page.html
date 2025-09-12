@@ -1,10 +1,19 @@
-<h2>Your Shop</h2>
-<button mat-raised-button color="primary" (click)="goCreate()">Add product</button>
-
-<mat-list>
-  <mat-list-item *ngFor="let p of products">
-    <div mat-line>{{ p.name }}</div>
-    <div mat-line>{{ p.price | currency }}</div>
-    <button mat-button (click)="edit(p.id)">Edit</button>
+<mat-nav-list>
+  <h3 mat-subheader>Your products</h3>
+  <mat-list-item *ngFor="let product of products">
+    <div class="item-content">
+      <span>{{ product.name }} - {{ product.price | currency:'PLN' }}</span>
+      <button mat-button color="primary" (click)="edit(product.id)">
+        Edit
+      </button>
+    </div>
   </mat-list-item>
-</mat-list>
+</mat-nav-list>
+
+<div class="actions">
+  <button mat-raised-button color="accent" (click)="goCreate()">
+    Add new product
+  </button>
+</div>
+
+<router-outlet></router-outlet>

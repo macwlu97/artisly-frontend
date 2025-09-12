@@ -1,0 +1,23 @@
+<h2>Your Sellers</h2>
+
+<div class="seller-grid">
+  <mat-card *ngFor="let seller of sellers" class="seller-card">
+    <mat-card-header>
+      <div mat-card-avatar class="seller-logo">
+        <img *ngIf="seller.logoUrl" [src]="seller.logoUrl" alt="{{seller.name}} logo">
+      </div>
+      <mat-card-title>{{ seller.name }}</mat-card-title>
+      <mat-card-subtitle>{{ seller.email }}</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <p>{{ seller.description || 'No description yet.' }}</p>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-button color="primary" (click)="goToSeller(seller)">
+        View
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

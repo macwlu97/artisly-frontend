@@ -1,38 +1,42 @@
-// src/app/pages/seller-dashboard/seller-dashboard.page.ts
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProductService } from '../../services/product.service';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 import { MatButtonModule } from '@angular/material/button';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-seller-dashboard',
   standalone: true,
-  imports: [CommonModule, MatListModule, MatButtonModule],
+  imports: [RouterModule, CommonModule, MatListModule, MatButtonModule],
   templateUrl: './seller-dashboard.page.html',
   styleUrls: ['./seller-dashboard.page.scss']
 })
 export class SellerDashboardPage implements OnInit {
-  // for demo we assume sellerId is known (auth required in real app)
-  sellerId = 'demo-seller';
+  sellerId!: string;
   products: any[] = [];
 
-  constructor(private productService: ProductService, private router: Router) {}
+  constructor(
+    private productService: ProductService,
+    private router: Router,
+    private route: ActivatedRoute
+  ) {}
 
   ngOnInit(): void {
+    this.sellerId = this.route.snapshot.paramMap.get('sellerId')!;
     this.load();
   }
 
   load() {
-    this.productService.bySeller(this.sellerId).subscribe(p => this.products = p);
+    this.productService.bySeller(this.sellerId)
+      .subscribe(p => (this.products = p));
   }
 
   goCreate() {
-    this.router.navigate(['/dashboard/create']); // stub
+    this.router.navigate(['/sellers', this.sellerId, 'dashboard', 'products', 'new']);
   }
 
   edit(id: string) {
-    this.router.navigate(['/products', id]); // reuse product page if needed
+    this.router.navigate(['/sellers', this.sellerId, 'dashboard', 'products', id, 'edit']);
   }
 }

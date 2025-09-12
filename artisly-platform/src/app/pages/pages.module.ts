@@ -6,7 +6,7 @@ import { ProductFormPage } from './product/product-form/product-form.page';
 import { ProductListPage } from './product/product-list/product-list.page';
 
 @NgModule({
-  declarations: [ProductDetailsPage, ProductFormPage, ProductListPage],
+  declarations: [],
   imports: [
     CommonModule,
     PagesRoutingModule,

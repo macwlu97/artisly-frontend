@@ -7,7 +7,7 @@ import { Product } from '../models/product.model';
   providedIn: 'root'
 })
 export class ProductService {
-  private apiUrl = 'http://localhost:8081/api/products';
+  private apiUrl = 'http://localhost:8082/api/products';
 
   constructor(private http: HttpClient) {}
 
@@ -26,6 +26,10 @@ export class ProductService {
   bySeller(sellerId: string): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/seller/${sellerId}`);
   }
+  // bySeller(sellerId: string) {
+  //   return this.http.get<any[]>(`/api/products/seller/${sellerId}`);
+  // }
+  
 
   byCategory(category: string): Observable<Product[]> {
     return this.http.get<Product[]>(`${this.apiUrl}/category/${category}`);

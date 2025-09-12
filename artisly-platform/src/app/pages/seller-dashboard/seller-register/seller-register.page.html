@@ -1,0 +1,38 @@
+<mat-card class="register-card">
+  <mat-card-header>
+    <mat-card-title>Become a Seller</mat-card-title>
+    <mat-card-subtitle>
+      Join our marketplace and get your own mini-store with no subscription and low fees.
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" />
+        <mat-error *ngIf="form.get('email')?.invalid">Please enter a valid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Store name</mat-label>
+        <input matInput formControlName="name" />
+        <mat-error *ngIf="form.get('name')?.invalid">Store name is required</mat-error>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+        Create my store
+      </button>
+    </form>
+
+    <div *ngIf="success" class="success-msg">
+      ✅ Your store has been created successfully!
+    </div>
+  </mat-card-content>
+
+  <mat-card-footer class="usp-footer">
+    <p><strong>No subscription</strong> – only a small fee per sale</p>
+    <p><strong>Mini-store on your subdomain</strong> – build your own brand</p>
+    <p><strong>Marketplace traffic</strong> – benefit from shared customers</p>
+  </mat-card-footer>
+</mat-card>
